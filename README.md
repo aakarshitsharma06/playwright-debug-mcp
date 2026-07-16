@@ -12,6 +12,26 @@ Instead of manually downloading and scrubbing through `trace.zip` files to find 
 - 🖼️ **`get_screenshots_around_time`**: Visual timeline extraction tool for the AI to view the exact state of the browser before and after any given timestamp.
 - 🛠️ **`suggest_fix`**: A built-in logic engine mapping common Playwright errors to actionable fixes.
 
+## Why Use This MCP?
+
+Debugging failed E2E tests often involves tedious, manual steps: downloading the trace artifact from CI, opening it locally via `playwright show-trace`, and manually scrubbing through a timeline to see what happened. By the time you figure out the issue, valuable time has been wasted.
+
+This MCP bridges the gap between raw test output and AI problem-solving. By giving your AI direct programmatic access to Playwright's trace files, the AI can instantly inspect the DOM, network requests, screenshots, and action history. Instead of guessing why a test failed based on a stack trace, your AI assistant can actually "see" the exact browser state at the moment of failure.
+
+## Use Cases
+
+- **CI/CD Pipeline Debugging:** Quickly understand why a test failed in the CI environment without downloading heavy artifacts. Just provide the path to the trace file to your AI assistant.
+- **Tackling Flaky Tests:** The AI can analyze action history and network logs to identify race conditions or missing wait states that cause intermittent failures.
+- **Local Test Authoring & Fixing:** When writing tests locally, easily feed trace results to Cursor, Claude, or Cline to get an instant, contextual fix (e.g., "Ah, the button was obscured by a modal, use `force: true` or wait for the modal to close").
+- **Learning & Onboarding:** Helps junior QA engineers and developers learn Playwright best practices through AI-guided analysis and fix suggestions.
+
+## Benefits for Testers and Teams
+
+- **Massive Time Savings:** Eliminate the 5-10 minutes usually spent manually downloading, extracting, and loading trace files for every single test failure.
+- **Reduced Context Switching:** Debug tests directly within your IDE using your preferred AI assistant instead of constantly switching between your editor, terminal, and browser trace viewer.
+- **Actionable Insights:** It doesn't just surface errors; the built-in `suggest_fix` logic provides concrete code suggestions to resolve common Playwright pitfalls (like strict mode violations or detached DOM elements).
+- **Boosted Developer Velocity:** Automated extraction of DOM snapshots and screenshots allows teams to fix broken tests immediately, keeping the build green and deploying faster.
+
 ## Usage for the Public (VS Code, Cursor, Claude Desktop)
 
 This server can be used out-of-the-box by any MCP-compatible AI agent without needing to clone or configure anything locally.
